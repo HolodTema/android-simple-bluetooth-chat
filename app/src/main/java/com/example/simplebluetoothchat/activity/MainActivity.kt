@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.domain.model.BluetoothModeModel
 import com.example.simplebluetoothchat.ui.navigation.BluetoothModeScreenRoute
 import com.example.simplebluetoothchat.ui.navigation.ChatScreenRoute
 import com.example.simplebluetoothchat.ui.navigation.DeviceListScreenRoute
@@ -49,7 +50,14 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         composable<DeviceListScreenRoute> {
-                            DeviceListScreen()
+                            DeviceListScreen(
+                                bluetoothMode = BluetoothModeModel.BluetoothClient,
+                                onDeviceSelected = {
+                                },
+                                onBack = {
+
+                                }
+                            )
                         }
                         composable<ChatScreenRoute> {
                             ChatScreen()

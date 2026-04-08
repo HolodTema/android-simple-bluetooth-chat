@@ -72,7 +72,7 @@ fun BluetoothModeScreen(onModeChosen: (BluetoothModeModel) -> Unit) {
                     .height(16.dp)
             )
             CardBluetoothPeripheral {
-                onModeChosen(BluetoothModeModel.BluetoothPeripheral)
+                onModeChosen(BluetoothModeModel.BluetoothPeripheral("some name"))
             }
         }
     }
