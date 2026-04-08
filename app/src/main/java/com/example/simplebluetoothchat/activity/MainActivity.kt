@@ -44,7 +44,9 @@ class MainActivity : ComponentActivity() {
                             .padding(innerPadding)
                     ) {
                         composable<BluetoothModeScreenRoute> {
-                            BluetoothModeScreen()
+                            BluetoothModeScreen { mode ->
+                                navController.navigate(DeviceListScreenRoute)
+                            }
                         }
                         composable<DeviceListScreenRoute> {
                             DeviceListScreen()

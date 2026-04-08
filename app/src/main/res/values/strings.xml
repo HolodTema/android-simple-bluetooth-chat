@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">SimpleBluetoothChat</string>
+    <string name="bluetooth_client">Bluetooth client</string>
+    <string name="find_and_connect_another_device">Find and connect to another device.</string>
+    <string name="bluetooth_peripheral">Bluetooth peripheral</string>
+    <string name="listen_bluetototh_to_be_connected">Listen bluetooth to be connected.</string>
 </resources>
