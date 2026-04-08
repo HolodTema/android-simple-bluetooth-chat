@@ -6,4 +6,8 @@
     <string name="listen_bluetototh_to_be_connected">Listen bluetooth to be connected.</string>
     <string name="devices_you_can_connect">Devices you can connect</string>
     <string name="waiting_for_connection">Waiting for connection</string>
+    <string name="provide_permissions">Provide permissions</string>
+    <string name="app_cannot_work_without_permissions">App cannot work without these permissions.</string>
+    <string name="ok">Ok</string>
+    <string name="close_app">Close app</string>
 </resources>
