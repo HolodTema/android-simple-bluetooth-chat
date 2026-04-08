@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 
 object PermissionHelper {
+    const val REQUEST_CODE = 100
 
     fun getPermissionsList(context: Context): List<String> {
         val permissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -30,4 +31,5 @@ object PermissionHelper {
             ContextCompat.checkSelfPermission(context, it) != PackageManager.PERMISSION_GRANTED
         }
     }
+
 }
