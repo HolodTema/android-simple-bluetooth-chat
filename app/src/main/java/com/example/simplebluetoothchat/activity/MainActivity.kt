@@ -12,6 +12,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.simplebluetoothchat.ui.navigation.BluetoothModeScreenRoute
+import com.example.simplebluetoothchat.ui.navigation.ChatScreenRoute
+import com.example.simplebluetoothchat.ui.navigation.DeviceListScreenRoute
+import com.example.simplebluetoothchat.ui.screen.BluetoothModeScreen
+import com.example.simplebluetoothchat.ui.screen.ChatScreen
+import com.example.simplebluetoothchat.ui.screen.DeviceListScreen
 import com.example.simplebluetoothchat.ui.theme.SimpleBluetoothChatTheme
 import com.example.simplebluetoothchat.viewmodel.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -27,10 +36,23 @@ class MainActivity : ComponentActivity() {
         setContent {
             SimpleBluetoothChatTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    val navController = rememberNavController()
+                    NavHost(
+                        navController = navController,
+                        startDestination = BluetoothModeScreenRoute,
+                        modifier = Modifier
+                            .padding(innerPadding)
+                    ) {
+                        composable<BluetoothModeScreenRoute> {
+                            BluetoothModeScreen()
+                        }
+                        composable<DeviceListScreenRoute> {
+                            DeviceListScreen()
+                        }
+                        composable<ChatScreenRoute> {
+                            ChatScreen()
+                        }
+                    }
                 }
             }
         }
