@@ -24,3 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "SimpleBluetoothChat"
 include(":app")
+include(":data")
+include(":domain")
