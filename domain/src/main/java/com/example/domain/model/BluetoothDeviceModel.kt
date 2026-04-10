@@ -1,6 +1,6 @@
 package com.example.domain.model
 
-data class BluetoothDevice(
+data class BluetoothDeviceModel(
     val name: String,
     val address: String
 )

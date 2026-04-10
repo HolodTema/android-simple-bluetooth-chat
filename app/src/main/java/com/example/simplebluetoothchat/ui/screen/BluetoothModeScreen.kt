@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.model.BluetoothModeModel
 import com.example.simplebluetoothchat.R
-import com.example.simplebluetoothchat.ui.navigation.BluetoothModeScreenRoute
 import com.example.simplebluetoothchat.ui.theme.SimpleBluetoothChatTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,7 +71,7 @@ fun BluetoothModeScreen(onModeChosen: (BluetoothModeModel) -> Unit) {
                     .height(16.dp)
             )
             CardBluetoothPeripheral {
-                onModeChosen(BluetoothModeModel.BluetoothPeripheral("some name"))
+                onModeChosen(BluetoothModeModel.BluetoothPeripheral)
             }
         }
     }
