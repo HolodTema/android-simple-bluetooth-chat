@@ -10,4 +10,5 @@
     <string name="app_cannot_work_without_permissions">App cannot work without these permissions.</string>
     <string name="ok">Ok</string>
     <string name="close_app">Close app</string>
+    <string name="listen_for_connection_caption">Other devices have to connect to this device.</string>
 </resources>

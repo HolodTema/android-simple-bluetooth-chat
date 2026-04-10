@@ -5,5 +5,5 @@ sealed class BluetoothModeModel {
     data object BluetoothClient : BluetoothModeModel()
 
     // devices, which listen for connection
-    data class BluetoothPeripheral(val name: String) : BluetoothModeModel()
+    data object BluetoothPeripheral : BluetoothModeModel()
 }

@@ -1,13 +1,10 @@
 package com.example.simplebluetoothchat.activity
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -15,42 +12,26 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.core.app.ActivityCompat
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.domain.model.BluetoothModeModel
 import com.example.simplebluetoothchat.R
-import com.example.simplebluetoothchat.ui.navigation.BluetoothModeScreenRoute
-import com.example.simplebluetoothchat.ui.navigation.ChatScreenRoute
-import com.example.simplebluetoothchat.ui.navigation.DeviceListScreenRoute
 import com.example.simplebluetoothchat.ui.navigation.Route
 import com.example.simplebluetoothchat.ui.screen.BluetoothModeScreen
 import com.example.simplebluetoothchat.ui.screen.ChatScreen
 import com.example.simplebluetoothchat.ui.screen.DeviceListScreen
+import com.example.simplebluetoothchat.ui.screen.ListenForConnectionScreen
 import com.example.simplebluetoothchat.ui.theme.SimpleBluetoothChatTheme
 import com.example.simplebluetoothchat.util.PermissionHelper
 import com.example.simplebluetoothchat.viewmodel.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -104,13 +85,28 @@ class MainActivity : ComponentActivity() {
             ) {
                 composable(Route.BluetoothModeRoute.route) {
                     BluetoothModeScreen { mode ->
-                        navController.navigate(Route.DeviceListRoute(mode).passMode())
+                        when (mode) {
+                            BluetoothModeModel.BluetoothClient -> {
+                                navController.navigate(Route.DeviceListRoute.route)
+                            }
+
+                            BluetoothModeModel.BluetoothPeripheral -> {
+                                navController.navigate(Route.ListenForConnectionRoute.route)
+                            }
+                        }
                     }
                 }
-                composable(Route.DeviceListRoute("client").passMode()) {
+                composable(Route.ListenForConnectionRoute.route) {
+                    ListenForConnectionScreen(
+                        onBack = {
+                            navController.popBackStack()
+                        }
+                    )
+                }
+                composable(Route.DeviceListRoute.route) {
                     DeviceListScreen(
-                        bluetoothMode = BluetoothModeModel.BluetoothClient,
                         onDeviceSelected = {
+
                         },
                         onBack = {
                             navController.popBackStack()
@@ -155,8 +151,7 @@ fun CheckPermissionsAndLaunch(
     LaunchedEffect(Unit) {
         if (permissions.isEmpty()) {
             onPermissionsGranted()
-        }
-        else {
+        } else {
             onRequestPermissions(permissions)
         }
     }
