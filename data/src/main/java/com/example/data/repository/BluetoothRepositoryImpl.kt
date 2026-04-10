@@ -34,4 +34,17 @@ class BluetoothRepositoryImpl @Inject constructor(
         }
         return BluetoothDeviceModel(name, address)
     }
+
+    @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
+    override suspend fun getBondedDevices(): List<BluetoothDeviceModel>? {
+        if (bluetoothAdapter == null) {
+            return null
+        }
+        return bluetoothAdapter.bondedDevices.map { bondedDevice ->
+            BluetoothDeviceModel(
+                name = bondedDevice.name,
+                address = bondedDevice.address
+            )
+        }
+    }
 }
