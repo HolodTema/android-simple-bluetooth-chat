@@ -21,10 +21,21 @@ class ListenForConnectionViewModel @Inject constructor(
     val stateFlowScreenState = _stateFlowScreenState.asStateFlow()
 
     init {
+        loadSelfBluetoothDeviceInfo()
+    }
+
+    fun loadSelfBluetoothDeviceInfo() {
+        _stateFlowScreenState.value = ScreenState.Loading
+
         viewModelScope.launch(Dispatchers.IO) {
             val selfDeviceModel = getSelfBluetoothDeviceUseCase()
             withContext(Dispatchers.Main) {
-                _stateFlowScreenState.value = ScreenState.Success(selfDeviceModel)
+                if (selfDeviceModel == null) {
+                    _stateFlowScreenState.value = ScreenState.Error
+                }
+                else {
+                    _stateFlowScreenState.value = ScreenState.Success(selfDeviceModel)
+                }
             }
         }
     }
@@ -32,6 +43,8 @@ class ListenForConnectionViewModel @Inject constructor(
     sealed class ScreenState {
         data object Loading : ScreenState()
         data class Success(val selfDevice: BluetoothDeviceModel): ScreenState()
+
+        data object Error : ScreenState()
     }
 }
 

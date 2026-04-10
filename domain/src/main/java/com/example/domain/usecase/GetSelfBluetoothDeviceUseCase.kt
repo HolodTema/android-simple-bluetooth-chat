@@ -9,7 +9,7 @@ class GetSelfBluetoothDeviceUseCase @Inject constructor(
     private val bluetoothRepository: BluetoothRepository
 ) {
 
-    suspend operator fun invoke(): BluetoothDeviceModel {
+    suspend operator fun invoke(): BluetoothDeviceModel? {
         return bluetoothRepository.getSelfBluetoothDevice()
     }
 }

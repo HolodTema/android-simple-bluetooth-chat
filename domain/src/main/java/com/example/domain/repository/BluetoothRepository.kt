@@ -4,5 +4,5 @@ import com.example.domain.model.BluetoothDeviceModel
 
 interface BluetoothRepository {
 
-    suspend fun getSelfBluetoothDevice(): BluetoothDeviceModel
+    suspend fun getSelfBluetoothDevice(): BluetoothDeviceModel?
 }

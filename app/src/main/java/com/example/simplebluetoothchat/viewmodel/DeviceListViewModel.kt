@@ -9,9 +9,5 @@ import javax.inject.Inject
 class DeviceListViewModel @Inject constructor(
     private val getSelfBluetoothDeviceUseCase: GetSelfBluetoothDeviceUseCase
 ) : ViewModel() {
-    private val _stateFlow
 
-    init {
-        getSelf
-    }
 }
