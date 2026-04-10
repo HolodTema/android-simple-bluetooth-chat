@@ -29,21 +29,21 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.domain.model.BluetoothDevice
+import com.example.domain.model.BluetoothDeviceModel
 import com.example.domain.model.BluetoothModeModel
 import com.example.simplebluetoothchat.R
 
 val devices = listOf(
-    BluetoothDevice("redmi buds 4 lite", "kdjafkjakdjs"),
-    BluetoothDevice("airpods", "kdjafkdagsagajakdjs"),
-    BluetoothDevice("galaxy s22 fe", "dasfgfga"),
+    BluetoothDeviceModel("redmi buds 4 lite", "kdjafkjakdjs"),
+    BluetoothDeviceModel("airpods", "kdjafkdagsagajakdjs"),
+    BluetoothDeviceModel("galaxy s22 fe", "dasfgfga"),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DeviceListScreen(
     bluetoothMode: BluetoothModeModel,
-    onDeviceSelected: (BluetoothDevice) -> Unit,
+    onDeviceSelected: (BluetoothDeviceModel) -> Unit,
     onBack: () -> Unit
 ) {
     Scaffold(
@@ -129,7 +129,7 @@ fun DeviceListScreen(
 
 
 @Composable
-fun DeviceCard(device: BluetoothDevice, onClick: () -> Unit) {
+fun DeviceCard(device: BluetoothDeviceModel, onClick: () -> Unit) {
     Card(
         elevation = CardDefaults.cardElevation(8.dp),
         modifier = Modifier

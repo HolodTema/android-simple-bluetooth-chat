@@ -1,12 +1,15 @@
 package com.example.simplebluetoothchat.ui.navigation
 
-import kotlinx.serialization.Serializable
+sealed class Route(val route: String) {
+    data object BluetoothModeRoute : Route("bluetoothModeRoute")
 
-@Serializable
-data object BluetoothModeScreenRoute
+    data class DeviceListRoute(val mode: String) : Route("deviceListRoute/{mode}") {
+        fun passMode(): String {
+            return "deviceListRoute/$mode"
+        }
+    }
 
-@Serializable
-data object DeviceListScreenRoute
+    data object ListenForConnectionRoute : Route("listenForConnectionRoute")
 
-@Serializable
-data object ChatScreenRoute
+    data object ChatRoute : Route("chatRoute")
+}

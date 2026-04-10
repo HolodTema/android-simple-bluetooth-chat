@@ -14,6 +14,7 @@ jetbrainsKotlinJvm = "2.2.10"
 hilt = "2.59.2"
 ksp = "2.2.10-RC-2.0.2"
 navigation = "2.9.7"
+inject = "1"
 
 
 
@@ -39,6 +40,8 @@ hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref
 hilt-android-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
 # Navigation component
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+# to use Inject annotations in non-android modules (like :domain)
+javax-inject = { group = "javax.inject", name = "javax.inject", version.ref = "inject" }
 
 
 

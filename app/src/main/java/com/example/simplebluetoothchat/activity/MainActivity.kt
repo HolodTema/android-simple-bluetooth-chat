@@ -39,6 +39,7 @@ import com.example.simplebluetoothchat.R
 import com.example.simplebluetoothchat.ui.navigation.BluetoothModeScreenRoute
 import com.example.simplebluetoothchat.ui.navigation.ChatScreenRoute
 import com.example.simplebluetoothchat.ui.navigation.DeviceListScreenRoute
+import com.example.simplebluetoothchat.ui.navigation.Route
 import com.example.simplebluetoothchat.ui.screen.BluetoothModeScreen
 import com.example.simplebluetoothchat.ui.screen.ChatScreen
 import com.example.simplebluetoothchat.ui.screen.DeviceListScreen
@@ -99,14 +100,14 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
             NavHost(
                 navController = navController,
-                startDestination = BluetoothModeScreenRoute,
+                startDestination = Route.BluetoothModeRoute.route,
             ) {
-                composable<BluetoothModeScreenRoute> {
+                composable(Route.BluetoothModeRoute.route) {
                     BluetoothModeScreen { mode ->
-                        navController.navigate(DeviceListScreenRoute)
+                        navController.navigate(Route.DeviceListRoute(mode).passMode())
                     }
                 }
-                composable<DeviceListScreenRoute> {
+                composable(Route.DeviceListRoute("client").passMode()) {
                     DeviceListScreen(
                         bluetoothMode = BluetoothModeModel.BluetoothClient,
                         onDeviceSelected = {
@@ -116,7 +117,7 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                 }
-                composable<ChatScreenRoute> {
+                composable(Route.ChatRoute.route) {
                     ChatScreen()
                 }
             }

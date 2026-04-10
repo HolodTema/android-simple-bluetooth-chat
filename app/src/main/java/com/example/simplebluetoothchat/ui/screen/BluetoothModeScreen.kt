@@ -27,14 +27,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.domain.model.BluetoothModeModel
 import com.example.simplebluetoothchat.R
-import com.example.simplebluetoothchat.ui.navigation.BluetoothModeScreenRoute
 import com.example.simplebluetoothchat.ui.theme.SimpleBluetoothChatTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BluetoothModeScreen(onModeChosen: (BluetoothModeModel) -> Unit) {
+fun BluetoothModeScreen(onModeChosen: (String) -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -65,14 +63,14 @@ fun BluetoothModeScreen(onModeChosen: (BluetoothModeModel) -> Unit) {
             )
 
             CardBluetoothClient {
-                onModeChosen(BluetoothModeModel.BluetoothClient)
+                onModeChosen("client")
             }
             Spacer(
                 modifier = Modifier
                     .height(16.dp)
             )
             CardBluetoothPeripheral {
-                onModeChosen(BluetoothModeModel.BluetoothPeripheral("some name"))
+                onModeChosen("peripheral")
             }
         }
     }
