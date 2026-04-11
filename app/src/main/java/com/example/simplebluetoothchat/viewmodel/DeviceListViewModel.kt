@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.domain.model.BluetoothDeviceModel
 import com.example.domain.usecase.GetBondedDevicesUseCase
+import com.example.domain.usecase.LaunchBluetoothScanUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +15,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DeviceListViewModel @Inject constructor(
-    private val getBondedDevicesUseCase: GetBondedDevicesUseCase
+    private val getBondedDevicesUseCase: GetBondedDevicesUseCase,
+    private val launchBluetoothScanUseCase: LaunchBluetoothScanUseCase
 ) : ViewModel() {
 
     private val _stateFlowScreenState = MutableStateFlow<ScreenState>(ScreenState.Loading)
@@ -29,15 +31,24 @@ class DeviceListViewModel @Inject constructor(
 
         viewModelScope.launch(Dispatchers.IO) {
             val bondedDevices = getBondedDevicesUseCase()
+
+            val isSuccessfulScanStarted = launchBluetoothScanUseCase()
+
+            val isSuccessful = (bondedDevices != null) && isSuccessfulScanStarted
+
             withContext(Dispatchers.Main) {
-                if (bondedDevices == null) {
-                    _stateFlowScreenState.value = ScreenState.Error
+                if (isSuccessful) {
+                    _stateFlowScreenState.value = ScreenState.Success(bondedDevices)
                 }
                 else {
-                    _stateFlowScreenState.value = ScreenState.Success(bondedDevices)
+                    _stateFlowScreenState.value = ScreenState.Error
                 }
             }
         }
+    }
+
+    override fun onCleared() {
+
     }
 
     sealed class ScreenState {

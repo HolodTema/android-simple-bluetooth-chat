@@ -7,6 +7,9 @@ import android.os.Build
 import androidx.annotation.RequiresPermission
 import com.example.domain.model.BluetoothDeviceModel
 import com.example.domain.repository.BluetoothRepository
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -14,6 +17,11 @@ import javax.inject.Singleton
 class BluetoothRepositoryImpl @Inject constructor(
     private val bluetoothAdapter: BluetoothAdapter?
 ) : BluetoothRepository {
+
+    private val _sharedFlowDiscoveredDevices = MutableSharedFlow<BluetoothDeviceModel>()
+    override val sharedFlowDiscoveredDevices: SharedFlow<BluetoothDeviceModel>
+        get() = _sharedFlowDiscoveredDevices.asSharedFlow()
+
 
     @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
     override suspend fun getSelfBluetoothDevice(): BluetoothDeviceModel? {
@@ -46,5 +54,19 @@ class BluetoothRepositoryImpl @Inject constructor(
                 address = bondedDevice.address
             )
         }
+    }
+
+    @RequiresPermission(Manifest.permission.BLUETOOTH_SCAN)
+    override suspend fun launchBluetoothScan(): Boolean {
+        if (bluetoothAdapter == null) {
+            return false
+        }
+        bluetoothAdapter.startDiscovery()
+        return true
+    }
+
+    @RequiresPermission(Manifest.permission.BLUETOOTH_SCAN)
+    override suspend fun stopBluetoothScan() {
+        bluetoothAdapter?.cancelDiscovery()
     }
 }
