@@ -87,7 +87,8 @@ fun DeviceListScreen(
 
             is ScreenState.Success -> {
                 val bondedDevices = (state as ScreenState.Success).bondedDevices
-                ScreenStateSuccess(paddingValues, bondedDevices, onDeviceSelected)
+                val scannedDevices = (state as ScreenState.Success).scannedDevices
+                ScreenStateSuccess(paddingValues, bondedDevices, scannedDevices, onDeviceSelected)
             }
         }
 
@@ -112,6 +113,7 @@ private fun ScreenStateLoading(paddingValues: PaddingValues) {
 private fun ScreenStateSuccess(
     paddingValues: PaddingValues,
     bondedDevices: List<BluetoothDeviceModel>,
+    scannedDevices: List<BluetoothDeviceModel>,
     onDeviceSelected: (BluetoothDeviceModel) -> Unit
 ) {
     Column(
@@ -148,7 +150,7 @@ private fun ScreenStateSuccess(
                 .fillMaxWidth()
                 .weight(1f)
         ) {
-            items(bondedDevices) {
+            items(scannedDevices) {
                 DeviceCard(it) {
                     onDeviceSelected(it)
                 }
@@ -241,7 +243,7 @@ private fun ScreenStateSuccessPreview() {
             BluetoothDeviceModel("samsung s22 FE", "00:1A:2B:3C:4D:5E"),
             BluetoothDeviceModel("JBL TUNE 380BT", "00:1A:2B:3C:4D:5E"),
         )
-        ScreenStateSuccess(PaddingValues(0.dp), bondedDevices) {
+        ScreenStateSuccess(PaddingValues(0.dp), bondedDevices, bondedDevices) {
 
         }
     }

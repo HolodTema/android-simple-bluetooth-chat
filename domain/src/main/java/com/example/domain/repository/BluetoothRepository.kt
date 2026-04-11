@@ -13,5 +13,5 @@ interface BluetoothRepository {
 
     suspend fun launchBluetoothScan(): Boolean
 
-    suspend fun stopBluetoothScan()
+    fun stopBluetoothScan()
 }

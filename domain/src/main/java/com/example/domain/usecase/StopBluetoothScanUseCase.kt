@@ -7,7 +7,7 @@ class StopBluetoothScanUseCase @Inject constructor(
     private val bluetoothRepository: BluetoothRepository
 ) {
 
-    suspend operator fun invoke() {
+    operator fun invoke() {
         bluetoothRepository.stopBluetoothScan()
     }
 }
