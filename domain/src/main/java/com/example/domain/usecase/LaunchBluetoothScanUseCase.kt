@@ -1,13 +1,13 @@
 package com.example.domain.usecase
 
-import com.example.domain.repository.BluetoothRepository
+import com.example.domain.repository.BluetoothScanRepository
 import javax.inject.Inject
 
 class LaunchBluetoothScanUseCase @Inject constructor(
-    private val bluetoothRepository: BluetoothRepository
+    private val bluetoothScanRepository: BluetoothScanRepository
 ) {
 
     suspend operator fun invoke(): Boolean {
-        return bluetoothRepository.launchBluetoothScan()
+        return bluetoothScanRepository.launchBluetoothScan()
     }
 }

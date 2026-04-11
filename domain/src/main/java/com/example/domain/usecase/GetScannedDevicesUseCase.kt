@@ -1,15 +1,15 @@
 package com.example.domain.usecase
 
 import com.example.domain.model.BluetoothDeviceModel
-import com.example.domain.repository.BluetoothRepository
+import com.example.domain.repository.BluetoothScanRepository
 import kotlinx.coroutines.flow.SharedFlow
 import javax.inject.Inject
 
 class GetScannedDevicesUseCase @Inject constructor(
-    private val bluetoothRepository: BluetoothRepository
+    private val bluetoothScanRepository: BluetoothScanRepository
 ) {
 
     operator fun invoke(): SharedFlow<BluetoothDeviceModel> {
-        return bluetoothRepository.sharedFlowDiscoveredDevices
+        return bluetoothScanRepository.sharedFlowDiscoveredDevices
     }
 }
