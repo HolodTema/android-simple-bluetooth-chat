@@ -4,8 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.domain.model.BluetoothDeviceModel
 import com.example.domain.usecase.GetBondedDevicesUseCase
-import com.example.domain.usecase.GetSelfBluetoothDeviceUseCase
-import com.example.simplebluetoothchat.ui.screen.ScreenStateSuccess
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -84,7 +84,7 @@ fun ListenForConnectionScreen(
 }
 
 @Composable
-fun ScreenStateLoading(paddingValues: PaddingValues) {
+private fun ScreenStateLoading(paddingValues: PaddingValues) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -97,7 +97,7 @@ fun ScreenStateLoading(paddingValues: PaddingValues) {
 
 
 @Composable
-fun ScreenStateSuccess(paddingValues: PaddingValues, bluetoothDeviceModel: BluetoothDeviceModel) {
+private fun ScreenStateSuccess(paddingValues: PaddingValues, bluetoothDeviceModel: BluetoothDeviceModel) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -136,7 +136,7 @@ fun ScreenStateSuccess(paddingValues: PaddingValues, bluetoothDeviceModel: Bluet
 }
 
 @Composable
-fun ScreenStateError(paddingValues: PaddingValues, onTryAgain: () -> Unit) {
+private fun ScreenStateError(paddingValues: PaddingValues, onTryAgain: () -> Unit) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -160,7 +160,7 @@ fun ScreenStateError(paddingValues: PaddingValues, onTryAgain: () -> Unit) {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun ScreenStateErrorPreview() {
+private fun ScreenStateErrorPreview() {
     SimpleBluetoothChatTheme {
         ScreenStateError(PaddingValues(0.dp)) { }
     }
@@ -168,7 +168,7 @@ fun ScreenStateErrorPreview() {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun ScreenStateSuccessPreview() {
+private fun ScreenStateSuccessPreview() {
     SimpleBluetoothChatTheme {
         val device = BluetoothDeviceModel("POCO X6 PRO", "02:00:00:00:00")
         ScreenStateSuccess(PaddingValues(0.dp), device)
@@ -178,7 +178,7 @@ fun ScreenStateSuccessPreview() {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun ScreenStateLoadingPreview() {
+private fun ScreenStateLoadingPreview() {
     SimpleBluetoothChatTheme {
         ScreenStateLoading(PaddingValues(0.dp))
     }
